@@ -1,14 +1,14 @@
 import speech_recognition as sr
 from speech_recognition.recognizers.google import recognize_legacy
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import QThread, Signal, QObject
 
 
 class SpeechWorker(QThread):
     text_recognized = Signal(str)
     status_changed = Signal(str)
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent: QObject | None = None) -> None:
+        super().__init__(parent)
         self._running = False
 
     def run(self):
@@ -27,7 +27,7 @@ class SpeechWorker(QThread):
 
             while self._running:
                 try:
-                    audio = recognizer.listen(source, timeout=5, phrase_time_limit=10)
+                    audio = recognizer.listen(source, timeout=1, phrase_time_limit=10)
 
                     self.status_changed.emit("Recognizing...")
                     text = recognize_legacy(recognizer, audio, language="uk-UA")
