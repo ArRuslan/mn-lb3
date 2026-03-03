@@ -1,3 +1,4 @@
+import signal
 import sys
 
 from PySide6.QtCore import QObject
@@ -90,8 +91,13 @@ class SpeechApp(QWidget):
         self.stop_button.setDisabled(True)
 
 
-if __name__ == "__main__":
+def main() -> None:
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
     app = QApplication(sys.argv)
     window = SpeechApp()
     window.show()
     sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
